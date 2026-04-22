@@ -124,8 +124,8 @@ Veja [requirements.txt](requirements.txt):
 
 ```bash
 # Clonar repositório
-git clone https://github.com/seu-usuario/pipeline-news-ai.git
-cd pipeline-news-ai
+git clone https://github.com/seu-usuario/News-Intelligence-Hub.git
+cd News-Intelligence-Hub
 
 # Criar ambiente virtual
 python -m venv venv
@@ -320,10 +320,6 @@ Variáveis de ambiente requiridas no Azure:
 3. Commit suas mudanças (`git commit -m 'Adiciona NovaFuncionalidade'`)
 4. Push para a branch (`git push origin feature/NovaFuncionalidade`)
 5. Abra um Pull Request
-
-## 📄 Licença
-
-Este projeto é licenciado sob a MIT License - veja o arquivo LICENSE para detalhes.
 
 ## ✉️ Contato
 
