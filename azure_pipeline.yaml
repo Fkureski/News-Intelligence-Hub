@@ -1,0 +1,58 @@
+trigger:
+- master
+
+pool:
+  name: 'default'
+
+stages:
+
+# ---------------- BUILD ----------------
+- stage: Build
+  displayName: "Build da Aplicação"
+  jobs:
+  - job: BuildJob
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '3.11'
+      displayName: 'Usando Python 3.11'
+
+    - script: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+      displayName: 'Instalando Dependências'
+
+# ---------------- TEST ----------------
+- stage: Test
+  displayName: "Testes"
+  dependsOn: Build
+  jobs:
+  - job: TestJob
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '3.11'
+      displayName: 'Usando Python 3.11'
+
+    - script: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+      displayName: 'Instalando Dependências'
+
+    - script: |
+        python -m pytest
+      displayName: 'Executando Testes Unitários'
+      env:
+        NEWS_API_KEY: $(NEWS_API_KEY)
+        #GEMINI_API_KEY: $(GEMINI_API_KEY)
+
+# ---------------- DEPLOY ----------------
+- stage: Deploy
+  displayName: "Deploy (placeholder)"
+  dependsOn: Test
+  condition: succeeded()
+  jobs:
+  - job: DeployJob
+    steps:
+    - script: echo "Aqui entraria o deploy futuramente"
+      displayName: "Deploy fake"

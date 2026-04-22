@@ -1,0 +1,10 @@
+requests
+pydantic
+python-dotenv
+pytest
+pytest-mock
+pandas
+#google-genai
+confluent-kafka
+sqlalchemy
+psycopg2-binary
